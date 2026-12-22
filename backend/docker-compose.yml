@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: fitx-postgres
+    environment:
+      POSTGRES_USER: fitx
+      POSTGRES_PASSWORD: fitx_dev_password
+      POSTGRES_DB: fitx_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fitx -d fitx_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: fitx-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: fitx-api
+    environment:
+      PORT: "8080"
+      JWT_SECRET: "fitx-gym-production-jwt-secret-change-me"
+      PAYMENT_WEBHOOK_SECRET: "fitx-midtrans-webhook-secret"
+      REDIS_ADDR: "redis:6379"
+      POSTGRES_DSN: "postgres://fitx:fitx_dev_password@postgres:5432/fitx_db?sslmode=disable"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pg_data:

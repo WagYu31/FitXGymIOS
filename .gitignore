@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Go & Local Binaries
+backend/fitx-api
+backend/fitxgym-api
+*.out
+*.test
+
+# Environment & Deployment
+.env
+.env.*
+.vercel

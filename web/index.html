@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>FITX GYM — 24/7 Operations &amp; BI Command Center</title>
+  <link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+  <!-- Split-Screen Editorial Auth Gate -->
+  <main id="login-screen" class="login-screen">
+    <section class="login-hero" aria-hidden="true">
+      <img src="assets/hero_home.jpg" alt="" class="login-hero-bg">
+      <div class="login-hero-scrim"></div>
+      <div class="login-hero-content">
+        <img src="assets/fitx_logo.png" alt="FITX GYM" class="hero-logo">
+        <div class="hero-copy">
+          <span class="eyebrow">#XTENDYOURLIMIT • 24/7 OPERATIONS</span>
+          <h1>Control All 10 FITX Clubs in Real Time.</h1>
+          <p>Pantau arus turnstile QR 24/7, analisis okupansi &amp; revenue lintas cabang, layanan member (Service Desk), jadwal studio, dan transaksi Midtrans dalam satu command center.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <strong>10</strong>
+            <span>24/7 Clubs Online</span>
+          </div>
+          <div class="hero-metric">
+            <strong>90+</strong>
+            <span>Pro Machines / Club</span>
+          </div>
+          <div class="hero-metric">
+            <strong>60s</strong>
+            <span>Redis Anti-Replay QR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="login-card-brand">
+          <img src="assets/fitx_mark.png" alt="FITX" class="mark-icon">
+          <div>
+            <h2 id="login-title">Operations Portal</h2>
+            <p class="muted tiny">PT FitX Sehat Bersama • Back-Office Access</p>
+          </div>
+        </div>
+
+        <form id="login-form" class="stack" novalidate>
+          <label class="field">
+            <span>Work Email</span>
+            <input id="login-email" type="email" autocomplete="username" value="admin@fitxgym.id" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="login-password" type="password" autocomplete="current-password" value="admin247" required minlength="4">
+          </label>
+          <p id="login-error" class="error-text" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary full btn-lg">Sign In to Command Center</button>
+        </form>
+
+        <div class="demo-accounts">
+          <p class="demo-title">Quick Fill Demo Credentials</p>
+          <div class="demo-chips">
+            <button type="button" class="chip" data-fill-email="admin@fitxgym.id" data-fill-pass="admin247">
+              <span class="dot dot-lime"></span> HQ Super Admin
+            </button>
+            <button type="button" class="chip" data-fill-email="staff.bintaro@fitxgym.id" data-fill-pass="staff247">
+              <span class="dot dot-cyan"></span> Club Staff (Bintaro)
+            </button>
+          </div>
+          <p class="tiny muted">Role <strong>Member</strong> &amp; <strong>Coach/PT</strong> login langsung melalui aplikasi iOS FitXGym.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main Command Center Shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="workspace-card">
+          <div class="workspace-mark">
+            <img src="assets/fitx_mark.png" alt="FITX">
+          </div>
+          <div class="workspace-meta">
+            <div class="workspace-title">FITX <span>OPS</span></div>
+            <span id="scope-badge" class="scope-pill">HQ ALL-CLUB</span>
+          </div>
+          <button type="button" id="btn-toggle-sidebar" class="rail-toggle" title="Collapse / Expand Sidebar" aria-label="Toggle Sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-sections">
+        <div class="nav-group">
+          <span class="nav-label">Command &amp; BI</span>
+          <button type="button" class="nav-item active" data-view="overview" title="Overview &amp; Gate">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.8"/></svg>
+            </span>
+            <span class="nav-text">Overview &amp; Gate</span>
+            <span id="nav-count-gate" class="nav-pill">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="analytics" title="Analytics &amp; BI">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <span class="nav-text">Analytics &amp; BI</span>
+            <span class="nav-pill nav-pill-new">BI</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Members &amp; Care</span>
+          <button type="button" class="nav-item" data-view="members" title="Members CRM">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="nav-text">Members CRM</span>
+            <span id="nav-count-members" class="nav-pill">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="services" title="Service Desk">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </span>
+            <span class="nav-text">Service Desk</span>
+            <span id="nav-count-tickets" class="nav-pill">0</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Studio &amp; Floor</span>
+          <button type="button" class="nav-item" data-view="classes" title="Classes &amp; Roster">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            </span>
+            <span class="nav-text">Classes &amp; Roster</span>
+            <span id="nav-count-classes" class="nav-pill">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="coaches" title="Coaches &amp; PT">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+            </span>
+            <span class="nav-text">Coaches &amp; PT</span>
+            <span id="nav-count-coaches" class="nav-pill">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="clubs" title="Clubs &amp; Crowd">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+            </span>
+            <span class="nav-text">Clubs &amp; Crowd</span>
+            <span id="nav-count-clubs" class="nav-pill">10</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Finance &amp; Growth</span>
+          <button type="button" class="nav-item" data-view="payments" title="Finance &amp; Plans">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </span>
+            <span class="nav-text">Finance &amp; Plans</span>
+            <span id="nav-count-payments" class="nav-pill">0</span>
+          </button>
+          <button type="button" class="nav-item" data-view="broadcast" title="Broadcast Push">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span class="nav-text">Broadcast Push</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="system-health">
+          <div class="health-head">
+            <span class="health-row"><span class="pulse-dot"></span> Go API &amp; Redis</span>
+            <span class="health-tag">24/7</span>
+          </div>
+          <div class="health-meta">10/10 Turnstiles • Anti-Replay Active</div>
+          <div class="health-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="operator-pod">
+          <div class="avatar-status-wrap">
+            <div id="op-avatar" class="avatar-circle">AW</div>
+            <span class="avatar-online-dot"></span>
+          </div>
+          <div class="operator-box">
+            <strong id="op-name">-</strong>
+            <small id="op-role" class="muted">-</small>
+          </div>
+          <button type="button" id="btn-logout" class="icon-btn" title="Sign Out" aria-label="Sign Out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="view-title">Overview &amp; Live 24/7 Gate</h2>
+          <p id="view-subtitle" class="muted tiny">Real-time operational telemetry synced with FITX iOS App</p>
+        </div>
+
+        <div class="topbar-actions">
+          <select id="global-branch-filter" class="compact-select" aria-label="Filter cabang global">
+            <option value="ALL">All 10 Clubs</option>
+          </select>
+          <div class="seg-filter" role="group" aria-label="Rentang waktu analitik">
+            <button type="button" class="seg-btn" data-timeframe="TODAY">Today</button>
+            <button type="button" class="seg-btn active" data-timeframe="7D">7D</button>
+            <button type="button" class="seg-btn" data-timeframe="30D">30D</button>
+            <button type="button" class="seg-btn" data-timeframe="90D">90D</button>
+          </div>
+          <label class="global-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="global-search" type="search" placeholder="Cari member (⌘K)...">
+          </label>
+          <span id="live-clock" class="clock-pill">--:-- WIB</span>
+          <button type="button" id="btn-refresh" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-svg"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+            Sync
+          </button>
+          <button type="button" id="btn-new-class" class="btn btn-primary">+ New Class</button>
+        </div>
+      </header>
+
+      <main class="main-panels">
+        <!-- View 1: Overview Command Center -->
+        <section id="view-overview" class="view-panel">
+          <article class="exec-banner">
+            <img src="assets/hero_home.jpg" alt="" class="exec-banner-bg">
+            <div class="exec-banner-scrim"></div>
+            <div class="exec-banner-body">
+              <div>
+                <span class="eyebrow">FITX 24/7 NETWORK TELEMETRY</span>
+                <h3 id="exec-greeting">Welcome back, Operations Team</h3>
+                <p id="exec-summary" class="muted">Semua cabang FITX aktif 24/7 • Sinkron otomatis dengan aplikasi iOS Member &amp; Coach.</p>
+              </div>
+              <div class="exec-actions">
+                <button type="button" id="btn-open-checkin" class="btn btn-glass">Manual Gate Check-In</button>
+                <button type="button" class="btn btn-glass" data-jump-view="analytics">Open BI Analytics</button>
+                <button type="button" class="btn btn-primary" data-jump-view="services">Service Desk</button>
+              </div>
+            </div>
+          </article>
+
+          <div id="kpi-grid" class="kpi-grid"></div>
+
+          <!-- Executive Summary Charts -->
+          <div class="analytics-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>24/7 Turnstile Footfall &amp; Studio Trend</h3>
+                  <p class="muted tiny">Bar volume per jam + kurva tren smoothing (hover bar untuk detail angka)</p>
+                </div>
+                <span id="peak-pill" class="badge badge-lime">Peak: 18:00 WIB</span>
+              </div>
+              <div id="traffic-chart" class="chart-box"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Revenue &amp; Package Mix</h3>
+                  <p class="muted tiny">Komposisi transaksi Midtrans lunas (hover segmen)</p>
+                </div>
+                <span class="badge">Midtrans Live</span>
+              </div>
+              <div id="revenue-donut" class="donut-box"></div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Live 24/7 Turnstile Gate Check-Ins</h3>
+                  <p class="muted tiny">Tap QR iOS &amp; front-desk manual override tercatat real-time</p>
+                </div>
+                <div class="actions-row">
+                  <button type="button" id="btn-export-gate" class="btn btn-sm btn-secondary">Export CSV</button>
+                  <span class="badge badge-cyan">Anti-Replay Redis</span>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Time</th>
+                      <th scope="col">Member</th>
+                      <th scope="col">Club</th>
+                      <th scope="col">Auto Check-In</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gate-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Branch Crowd Control</h3>
+                  <p class="muted tiny">Perubahan langsung tampil di tab Clubs iOS</p>
+                </div>
+                <button type="button" class="link-btn" data-jump-view="clubs">All 10 Clubs &rarr;</button>
+              </div>
+              <div id="overview-clubs" class="club-mini-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- View 1B: Smart-Grouped Analytics & BI Intelligence -->
+        <section id="view-analytics" class="view-panel" hidden>
+          <div class="bi-toolbar">
+            <div class="seg-filter" role="group" aria-label="Filter kelompok analitik">
+              <button type="button" class="seg-btn active" data-bi-group="ALL">All 3 Intelligence Groups</button>
+              <button type="button" class="seg-btn" data-bi-group="DEMAND">1. Demand &amp; Footfall</button>
+              <button type="button" class="seg-btn" data-bi-group="REVENUE">2. Revenue &amp; Growth</button>
+              <button type="button" class="seg-btn" data-bi-group="STUDIO">3. Studio &amp; Branch Ops</button>
+            </div>
+            <span id="bi-scope-caption" class="badge badge-lime">Scope: All 10 Clubs • 7D</span>
+          </div>
+
+          <!-- Smart Auto-Insights Callouts -->
+          <div id="bi-insights-grid" class="insights-grid"></div>
+
+          <!-- Group 1: Demand & Footfall Intelligence -->
+          <div class="bi-section" data-bi-section="DEMAND">
+            <div class="bi-section-head">
+              <span class="bi-step">01</span>
+              <div>
+                <h3>Demand &amp; 24/7 Footfall Intelligence</h3>
+                <p class="muted tiny">Analisa pola kunjungan 24 jam &amp; heatmap kepadatan mingguan untuk penjadwalan staff &amp; kelas</p>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>24/7 Hourly Footfall vs Studio Auto Check-In</h3>
+                    <p class="muted tiny">Dual-layer SVG: Bar total gate tap + kurva smoothing neon-lime</p>
+                  </div>
+                  <span id="bi-peak-badge" class="badge badge-lime">Peak</span>
+                </div>
+                <div id="bi-traffic-chart" class="chart-box"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>7-Day × 24h Utilization Heatmap</h3>
+                    <p class="muted tiny">Kepadatan per blok 4 jam (Senin–Minggu) • Hover sel untuk % okupansi</p>
+                  </div>
+                  <span class="badge badge-cyan">Capacity Matrix</span>
+                </div>
+                <div id="bi-heatmap" class="heatmap-box"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 2: Revenue & Growth Intelligence -->
+          <div class="bi-section" data-bi-section="REVENUE">
+            <div class="bi-section-head">
+              <span class="bi-step">02</span>
+              <div>
+                <h3>Revenue, Monetization &amp; Retention Funnel</h3>
+                <p class="muted tiny">Performa penjualan multi-produk Midtrans &amp; konversi member dari Free Trial ke Upsell</p>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Multi-Series Stacked Revenue &amp; Trendline</h3>
+                    <p class="muted tiny">Breakdown All-Club (Cyan), Pilatex 10-Pack (Lime), &amp; PT 5-Pack (Orange)</p>
+                  </div>
+                  <div class="legend-inline">
+                    <span><i class="dot dot-cyan"></i>All-Club</span>
+                    <span><i class="dot dot-lime"></i>Pilatex</span>
+                    <span><i class="dot dot-orange"></i>PT Pack</span>
+                  </div>
+                </div>
+                <div id="bi-revenue-chart" class="chart-box"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Member Lifecycle Conversion Funnel</h3>
+                    <p class="muted tiny">Efektivitas konversi akuisisi hingga upsell kelas berbayar</p>
+                  </div>
+                  <span class="badge badge-lime">Retention</span>
+                </div>
+                <div id="bi-funnel" class="funnel-box"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Group 3: Studio & Branch Performance -->
+          <div class="bi-section" data-bi-section="STUDIO">
+            <div class="bi-section-head">
+              <span class="bi-step">03</span>
+              <div>
+                <h3>Studio Discipline Demand &amp; 10-Club Benchmark</h3>
+                <p class="muted tiny">Ranking okupansi kategori kelas &amp; perbandingan beban operasional antar cabang</p>
+              </div>
+            </div>
+            <div class="two-col">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Studio Category Occupancy Ranking</h3>
+                    <p class="muted tiny">Fill-rate real-time untuk evaluasi penambahan jadwal kelas favorit</p>
+                  </div>
+                  <span class="badge">Live Bookings</span>
+                </div>
+                <div id="bi-category-bars" class="rank-list"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>10-Club Performance Matrix</h3>
+                    <p class="muted tiny">Indeks kunjungan, basis member, &amp; status crowd lintas cabang</p>
+                  </div>
+                  <span class="badge badge-cyan">Network Benchmark</span>
+                </div>
+                <div id="bi-branch-matrix" class="rank-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Members CRM -->
+        <section id="view-members" class="view-panel" hidden>
+          <div id="mem-kpi-grid" class="kpi-grid"></div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Member Directory &amp; 24/7 Safety Compliance</h3>
+                <p class="muted tiny">Segmentasi cepat, edit profil &amp; PAR-Q, kontrol freeze, kredit studio, &amp; Member 360° Inspector</p>
+              </div>
+              <div class="actions-row">
+                <button type="button" id="btn-export-members" class="btn btn-secondary">Export CSV</button>
+                <button type="button" id="btn-register-member" class="btn btn-primary">+ Register Member</button>
+              </div>
+            </div>
+
+            <div class="cohort-bar">
+              <button type="button" class="chip active" data-member-cohort="ALL">All Cohort</button>
+              <button type="button" class="chip" data-member-cohort="VIP">VIP High-Credits</button>
+              <button type="button" class="chip" data-member-cohort="MISSING_SAFETY">Safety Incomplete</button>
+              <button type="button" class="chip" data-member-cohort="FROZEN">Frozen Win-Back</button>
+              <button type="button" class="chip" data-member-cohort="STRIKES">Has Strikes</button>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="seg-filter" role="group" aria-label="Filter status member">
+                <button type="button" class="seg-btn active" data-member-filter="ALL">All</button>
+                <button type="button" class="seg-btn" data-member-filter="ACTIVE">Active</button>
+                <button type="button" class="seg-btn" data-member-filter="FROZEN">Frozen</button>
+              </div>
+              <select id="member-club-filter" class="compact-select" aria-label="Filter cabang member"></select>
+              <select id="member-safety-filter" class="compact-select" aria-label="Filter kepatuhan keamanan">
+                <option value="ALL">All Safety Status</option>
+                <option value="COMPLIANT">PAR-Q &amp; Emergency OK</option>
+                <option value="MISSING">Needs Safety Follow-Up</option>
+                <option value="STRIKES">Has Late-Cancel Strikes</option>
+              </select>
+              <select id="member-sort" class="compact-select" aria-label="Urutkan member">
+                <option value="NAME">Sort: Name (A-Z)</option>
+                <option value="CREDITS">Sort: Highest Credits</option>
+                <option value="STRIKES">Sort: Most Strikes</option>
+              </select>
+              <input id="member-search" class="search-input" type="search" placeholder="Cari nama, email, HP, ID..." aria-label="Cari member">
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Member</th>
+                    <th scope="col">Membership &amp; Status</th>
+                    <th scope="col">Wallet &amp; Strikes</th>
+                    <th scope="col">24/7 Safety &amp; Waiver</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="members-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- View 2B: Member Service Desk & 24/7 Concierge -->
+        <section id="view-services" class="view-panel" hidden>
+          <!-- Top SLA & Queue KPI Strip -->
+          <div id="sd-kpi-grid" class="kpi-grid"></div>
+
+          <!-- Main Split-Pane / Kanban Helpdesk Workspace -->
+          <article class="card sd-workspace-card">
+            <div class="card-head">
+              <div>
+                <h3>Front-Desk Concierge &amp; Ticket Console</h3>
+                <p class="muted tiny">Respon member langsung ke notifikasi iOS, kelola Free Trial leads, penugasan staf, &amp; eskalasi fasilitas 24/7</p>
+              </div>
+              <div class="actions-row">
+                <div class="seg-filter" role="group" aria-label="Mode tampilan Service Desk">
+                  <button type="button" class="seg-btn active" data-sd-mode="INBOX">Inbox Split</button>
+                  <button type="button" class="seg-btn" data-sd-mode="KANBAN">Kanban Board</button>
+                </div>
+                <button type="button" id="btn-export-tickets" class="btn btn-secondary">Export CSV</button>
+                <button type="button" id="btn-add-ticket" class="btn btn-primary">+ Log Ticket</button>
+              </div>
+            </div>
+
+            <div class="filter-toolbar">
+              <div class="seg-filter" role="group" aria-label="Filter status tiket">
+                <button type="button" class="seg-btn active" data-ticket-status="ALL">All</button>
+                <button type="button" class="seg-btn" data-ticket-status="OPEN">Open</button>
+                <button type="button" class="seg-btn" data-ticket-status="IN_PROGRESS">In Progress</button>
+                <button type="button" class="seg-btn" data-ticket-status="RESOLVED">Resolved</button>
+              </div>
+              <select id="ticket-category-filter" class="compact-select" aria-label="Filter kategori tiket">
+                <option value="ALL">All Categories</option>
+                <option value="FREE_TRIAL">Free Trial Lead</option>
+                <option value="FREEZE_REQUEST">Freeze / Medical</option>
+                <option value="FACILITY">Facility / 24/7 Gear</option>
+                <option value="BILLING">Billing &amp; Refund</option>
+                <option value="ACCOUNT">Account &amp; Safety</option>
+              </select>
+              <select id="ticket-priority-filter" class="compact-select" aria-label="Filter prioritas tiket">
+                <option value="ALL">All Priority</option>
+                <option value="HIGH">High Priority</option>
+                <option value="NORMAL">Normal</option>
+              </select>
+              <input id="ticket-search" class="search-input" type="search" placeholder="Cari tiket, member, staf, atau keluhan...">
+            </div>
+
+            <!-- Inbox Split-Pane Mode -->
+            <div id="sd-inbox-layout" class="sd-split">
+              <div class="sd-queue-col">
+                <div class="sd-col-head">
+                  <span>Active Ticket Queue</span>
+                  <span id="sd-queue-count" class="badge mono">0</span>
+                </div>
+                <div id="sd-queue-list" class="sd-queue-list"></div>
+              </div>
+              <div id="sd-detail-pane" class="sd-detail-pane"></div>
+            </div>
+
+            <!-- Kanban Board Mode -->
+            <div id="sd-kanban-layout" class="sd-kanban" hidden></div>
+          </article>
+
+          <!-- Bottom 24/7 Concierge & Safety Compliance Desk -->
+          <div class="sd-concierge-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>24/7 Safety &amp; Waiver Compliance Desk</h3>
+                  <p class="muted tiny">Auto-deteksi member tanpa Kontak Darurat, belum PAR-Q, atau memiliki Late-Cancel Strike</p>
+                </div>
+                <span id="sd-compliance-badge" class="badge badge-orange">0 Needs Action</span>
+              </div>
+              <div id="sd-compliance-list" class="sd-compliance-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Front-Desk 24/7 Quick Concierge</h3>
+                  <p class="muted tiny">Aksi layanan resepsionis cepat tanpa berpindah menu</p>
+                </div>
+                <span class="badge badge-lime">1-Click Ops</span>
+              </div>
+              <div class="concierge-actions-grid">
+                <button type="button" class="concierge-tile" data-concierge-action="gate">
+                  <span class="concierge-ico lime">QR</span>
+                  <div>
+                    <strong>Manual 24/7 Gate Unlock</strong>
+                    <span class="muted tiny">Buka turnstile &amp; auto-check-in kelas</span>
+                  </div>
+                </button>
+                <button type="button" class="concierge-tile" data-concierge-action="trial">
+                  <span class="concierge-ico cyan">FT</span>
+                  <div>
+                    <strong>Walk-In / Free Trial Pass</strong>
+                    <span class="muted tiny">Onboard tamu baru langsung aktif iOS</span>
+                  </div>
+                </button>
+                <button type="button" class="concierge-tile" data-concierge-action="facility">
+                  <span class="concierge-ico orange">24H</span>
+                  <div>
+                    <strong>Report Facility / Sauna Issue</strong>
+                    <span class="muted tiny">Eskalasi High Priority ke teknisi</span>
+                  </div>
+                </button>
+                <button type="button" class="concierge-tile" data-concierge-action="lostfound">
+                  <span class="concierge-ico neutral">L&amp;F</span>
+                  <div>
+                    <strong>Log Lost &amp; Found Item</strong>
+                    <span class="muted tiny">Catat barang tertinggal di locker/studio</span>
+                  </div>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- View 3: Classes & Studio Roster -->
+        <section id="view-classes" class="view-panel" hidden>
+          <div id="cls-kpi-grid" class="kpi-grid"></div>
+
+          <article class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <div>
+                <h3>Studio Schedule &amp; Capacity Operations</h3>
+                <p class="muted tiny">Kelola bed Pilatex Reformer, jadwal X Studio, front-desk enroll, waitlist promote, &amp; verifikasi hadir</p>
+              </div>
+              <div class="actions-row">
+                <div class="seg-filter" role="group" aria-label="Mode tampilan kelas">
+                  <button type="button" class="seg-btn active" data-class-view="CARDS">Studio Cards</button>
+                  <button type="button" class="seg-btn" data-class-view="TABLE">Schedule Table</button>
+                </div>
+                <button type="button" id="btn-open-enroll" class="btn btn-secondary">+ Enroll Member</button>
+                <button type="button" id="btn-new-class-2" class="btn btn-primary">+ New Class</button>
+              </div>
+            </div>
+            <div class="filter-toolbar">
+              <select id="class-cat-filter" class="compact-select" aria-label="Filter kategori kelas">
+                <option value="ALL">All Disciplines</option>
+                <option value="pilatex">Pilatex Reformer</option>
+                <option value="lesmills">Les Mills</option>
+                <option value="combat">Muay Thai &amp; Boxing</option>
+                <option value="cycling">HYROX &amp; Cycling</option>
+                <option value="yoga">Yoga &amp; TRX</option>
+                <option value="cardio">Zumba &amp; Cardio</option>
+              </select>
+              <select id="class-club-filter" class="compact-select" aria-label="Filter cabang kelas"></select>
+              <select id="class-occ-filter" class="compact-select" aria-label="Filter okupansi kelas">
+                <option value="ALL">All Occupancy</option>
+                <option value="OPEN">Open Spots Available</option>
+                <option value="FULL">Full / Waitlist</option>
+              </select>
+              <input id="class-search" class="search-input" type="search" placeholder="Cari kelas atau coach...">
+            </div>
+          </article>
+
+          <div id="classes-grid" class="classes-grid"></div>
+
+          <article id="classes-table-wrap" class="card" hidden>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Schedule &amp; Studio</th>
+                    <th scope="col">Class &amp; Discipline</th>
+                    <th scope="col">Coach</th>
+                    <th scope="col">Capacity</th>
+                    <th scope="col">Roster</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="classes-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- View 3B: Coaches & Personal Trainers Management -->
+        <section id="view-coaches" class="view-panel" hidden>
+          <div id="coach-kpi-grid" class="kpi-grid"></div>
+
+          <article class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <div>
+                <h3>FITX Coaches &amp; Personal Trainers</h3>
+                <p class="muted tiny">Kelola instruktur, beban kelas, booking PT 1-on-1 front-desk, &amp; kredensial login iOS Coach Mode</p>
+              </div>
+              <div class="actions-row">
+                <button type="button" id="btn-open-pt-book-coach" class="btn btn-secondary">+ Book PT Session</button>
+                <button type="button" id="btn-add-coach" class="btn btn-primary">+ Add Coach</button>
+              </div>
+            </div>
+            <div class="filter-toolbar">
+              <div class="seg-filter" role="group" aria-label="Filter status coach">
+                <button type="button" class="seg-btn active" data-coach-status-filter="ALL">All</button>
+                <button type="button" class="seg-btn" data-coach-status-filter="ACTIVE">Active</button>
+                <button type="button" class="seg-btn" data-coach-status-filter="INACTIVE">Inactive</button>
+              </div>
+              <select id="coach-club-filter" class="compact-select" aria-label="Filter cabang coach"></select>
+              <input id="coach-search" class="search-input" type="search" placeholder="Cari nama, spesialisasi, cabang..." aria-label="Cari coach">
+            </div>
+          </article>
+
+          <div id="coaches-grid" class="classes-grid"></div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Live PT 1-on-1 Assignment Schedule</h3>
+                <p class="muted tiny">Pantau sesi Personal Trainer terjadwal &amp; selesai langsung dari roster coach</p>
+              </div>
+              <span id="coach-pt-pill" class="badge badge-cyan">0 Sessions</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Session ID</th>
+                    <th scope="col">Coach &amp; Club</th>
+                    <th scope="col">Member &amp; Goal</th>
+                    <th scope="col">Schedule Slot</th>
+                    <th scope="col">Status &amp; Action</th>
+                  </tr>
+                </thead>
+                <tbody id="coach-pt-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- View 4: Clubs & Crowd Control -->
+        <section id="view-clubs" class="view-panel" hidden>
+          <div id="club-kpi-grid" class="kpi-grid"></div>
+
+          <article class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <div>
+                <h3>FITX 24/7 Branch Network (10 Clubs)</h3>
+                <p class="muted tiny">Pantau beban lantai 90+ mesin, status turnstile 24/7, &amp; kendalikan live crowd badge ke aplikasi iOS</p>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn btn-sm btn-secondary" data-bulk-crowd="LATE_NIGHT">Preset: Late Night Quiet</button>
+                <button type="button" class="btn btn-sm btn-cyan" data-bulk-crowd="BALANCED">Preset: Balanced</button>
+                <button type="button" class="btn btn-sm btn-orange" data-bulk-crowd="RUSH_HOUR">Preset: Peak Rush Hour</button>
+              </div>
+            </div>
+            <div class="filter-toolbar">
+              <div class="seg-filter" role="group" aria-label="Filter keramaian cabang">
+                <button type="button" class="seg-btn active" data-club-crowd-filter="ALL">All</button>
+                <button type="button" class="seg-btn" data-club-crowd-filter="Quiet">Quiet</button>
+                <button type="button" class="seg-btn" data-club-crowd-filter="Moderate">Moderate</button>
+                <button type="button" class="seg-btn" data-club-crowd-filter="Active">Active</button>
+              </div>
+              <select id="club-city-filter" class="compact-select" aria-label="Filter kota cabang"></select>
+              <input id="club-search" class="search-input" type="search" placeholder="Cari nama cabang atau alamat...">
+            </div>
+          </article>
+          <div id="clubs-grid" class="clubs-grid"></div>
+        </section>
+
+        <!-- View 5: Finance, Midtrans Ledger, Plans Catalog, Promos & PT -->
+        <section id="view-payments" class="view-panel" hidden>
+          <div id="fin-kpi-grid" class="kpi-grid"></div>
+
+          <article class="card">
+            <div class="card-head" style="margin-bottom:10px">
+              <div>
+                <h3>Payment Channel Revenue Mix</h3>
+                <p class="muted tiny">Proporsi transaksi lunas berdasarkan metode pembayaran Midtrans &amp; Front-Desk POS</p>
+              </div>
+              <span id="revenue-pill" class="badge badge-lime">Rp 0</span>
+            </div>
+            <div id="fin-method-mix" class="mix-wrap"></div>
+          </article>
+
+          <div class="fin-split-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Midtrans &amp; POS Payment Ledger</h3>
+                  <p class="muted tiny">Verifikasi SHA-512 webhook, settle pending VA, catat POS front-desk, &amp; refund</p>
+                </div>
+                <div class="actions-row">
+                  <button type="button" id="btn-export-payments" class="btn btn-sm btn-secondary">Export CSV</button>
+                  <button type="button" id="btn-manual-pay" class="btn btn-sm btn-primary">+ Record POS Payment</button>
+                </div>
+              </div>
+              <div class="filter-toolbar">
+                <select id="pay-status-filter" class="compact-select" aria-label="Filter status pembayaran">
+                  <option value="ALL">All Status</option>
+                  <option value="PAID">PAID</option>
+                  <option value="PENDING">PENDING</option>
+                  <option value="REFUNDED">REFUNDED</option>
+                </select>
+                <select id="pay-method-filter" class="compact-select" aria-label="Filter metode pembayaran">
+                  <option value="ALL">All Methods</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="BCA Virtual Account">BCA Virtual Account</option>
+                  <option value="GoPay">GoPay</option>
+                  <option value="EDC BCA">EDC BCA</option>
+                </select>
+                <input id="pay-search" class="search-input" type="search" placeholder="Cari Order ID atau paket...">
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Order ID</th>
+                      <th scope="col">Plan &amp; Member</th>
+                      <th scope="col">Method</th>
+                      <th scope="col">Amount</th>
+                      <th scope="col">Status &amp; Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="payments-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Personal Trainer 1-on-1 Sessions</h3>
+                  <p class="muted tiny">Sinkron dengan Coach Mode di aplikasi iOS</p>
+                </div>
+                <div class="actions-row">
+                  <select id="pt-status-filter" class="compact-select" aria-label="Filter status PT">
+                    <option value="ALL">All Status</option>
+                    <option value="SCHEDULED">Scheduled</option>
+                    <option value="COMPLETED">Completed</option>
+                  </select>
+                  <button type="button" id="btn-open-pt-book" class="btn btn-sm btn-primary">+ Book PT</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Member &amp; Focus</th>
+                      <th scope="col">Coach &amp; Slot</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pt-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Commercial Membership Plan Pricing Catalog -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Membership Plans &amp; Pricing Catalog</h3>
+                <p class="muted tiny">Ubah harga/durasi paket secara langsung (otomatis terupdate di iOS Checkout • HQ Super Admin)</p>
+              </div>
+              <span class="badge badge-lime">Live Sync to iOS</span>
+            </div>
+            <div id="plans-grid" class="plans-grid"></div>
+          </article>
+
+          <!-- Promo & Voucher Codes Engine -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Promo &amp; Voucher Codes Engine</h3>
+                <p class="muted tiny">Kelola kode diskon akuisisi, win-back, &amp; paket Pilatex Reformer</p>
+              </div>
+              <button type="button" id="btn-add-promo" class="btn btn-sm btn-primary">+ New Promo Code</button>
+            </div>
+            <div id="promos-grid" class="plans-grid"></div>
+          </article>
+        </section>
+
+        <!-- View 6: Broadcast Push with Templates, Segments, Automations & Preview -->
+        <section id="view-broadcast" class="view-panel" hidden>
+          <div id="bc-kpi-grid" class="kpi-grid"></div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Segmented Push Campaign Studio</h3>
+                  <p class="muted tiny">Target semua member, aktif, frozen win-back, per cabang, atau individu dengan deep-link iOS</p>
+                </div>
+                <span id="bc-reach-pill" class="badge badge-lime">Reach: 0 devices</span>
+              </div>
+              <div class="template-chips">
+                <button type="button" class="chip" data-tpl="pilatex">Flash Pilatex 15%</button>
+                <button type="button" class="chip" data-tpl="winback">Win-Back Frozen</button>
+                <button type="button" class="chip" data-tpl="maintenance">Info Sauna 24/7</button>
+                <button type="button" class="chip" data-tpl="parq">Reminder PAR-Q 24/7</button>
+                <button type="button" class="chip" data-tpl="waitlist">Slot Studio Dibuka</button>
+                <button type="button" class="chip" data-tpl="renewal">VIP Early Renewal</button>
+              </div>
+              <form id="broadcast-form" class="stack" style="margin-top:12px">
+                <div class="form-row three">
+                  <label class="field">
+                    <span>Target Audience</span>
+                    <select id="bc-target"></select>
+                  </label>
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="bc-category">
+                      <option value="promo">Promo / Campaign</option>
+                      <option value="class">Studio &amp; Class Update</option>
+                      <option value="access">24/7 Access / Safety</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>iOS Deep-Link Tab</span>
+                    <select id="bc-deeplink">
+                      <option value="Home / Promo">Home / Promo</option>
+                      <option value="Classes &amp; Pilatex">Classes &amp; Pilatex</option>
+                      <option value="Membership Store">Membership Store</option>
+                      <option value="Profile &amp; PAR-Q">Profile &amp; PAR-Q</option>
+                      <option value="Clubs 24/7 Map">Clubs 24/7 Map</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Headline</span>
+                  <input id="bc-title" type="text" placeholder="mis. Flash Promo Pilatex 10-Pack — Hemat 15%" required>
+                </label>
+                <label class="field">
+                  <span>Message Body</span>
+                  <textarea id="bc-body" rows="4" placeholder="Tulis info yang akan langsung muncul di aplikasi iOS member..." required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary btn-lg">Kirim Broadcast ke iOS Sekarang</button>
+              </form>
+            </article>
+
+            <article class="card preview-card">
+              <div class="card-head">
+                <div>
+                  <h3>Interactive iOS Notification Preview</h3>
+                  <p class="muted tiny">Pratinjau langsung tampilan Lock Screen &amp; In-App Inbox FITX</p>
+                </div>
+                <div class="seg-filter" role="group" aria-label="Mode preview iOS">
+                  <button type="button" class="seg-btn active" data-bc-preview="LOCK">Lock Screen</button>
+                  <button type="button" class="seg-btn" data-bc-preview="INAPP">In-App</button>
+                </div>
+              </div>
+              <div id="phone-mockup" class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div id="phone-time-el" class="phone-time">21:15</div>
+                <div id="phone-inapp-head" class="phone-inapp-head" hidden>
+                  <strong>Notifications</strong>
+                  <span class="badge badge-lime">1 New</span>
+                </div>
+                <div class="ios-notif-banner">
+                  <img src="assets/fitx_mark.png" alt="FITX" class="ios-notif-icon">
+                  <div class="ios-notif-copy">
+                    <div class="ios-notif-top">
+                      <strong>FITX GYM</strong>
+                      <span>now</span>
+                    </div>
+                    <div id="preview-title" class="ios-notif-title">Flash Promo Pilatex 10-Pack</div>
+                    <div id="preview-body" class="ios-notif-body">Tulis pesan di sebelah kiri untuk melihat preview notifikasi iOS secara langsung.</div>
+                    <div id="preview-deeplink" class="preview-deeplink">Opens: Home / Promo &rarr;</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Automated Lifecycle Push Triggers -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Automated Lifecycle Push Triggers</h3>
+                <p class="muted tiny">Aktifkan atau jeda pengiriman notifikasi otomatis berbasis aktivitas member 24/7</p>
+              </div>
+              <span class="badge badge-cyan">Always-On CRM</span>
+            </div>
+            <div id="bc-automations-grid" class="plans-grid"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Broadcast Delivery Audit Log</h3>
+                <p class="muted tiny">Riwayat pengiriman kampanye push ke perangkat iOS member FITX</p>
+              </div>
+              <button type="button" id="btn-export-broadcasts" class="btn btn-sm btn-secondary">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Time</th>
+                    <th scope="col">Target Segment</th>
+                    <th scope="col">Campaign</th>
+                    <th scope="col">Delivered</th>
+                    <th scope="col">Operator</th>
+                  </tr>
+                </thead>
+                <tbody id="broadcast-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Floating SVG Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden>
+    <strong id="tip-title"></strong>
+    <span id="tip-body"></span>
+  </div>
+
+  <!-- Dialog 1: Adjust Member Credits -->
+  <dialog id="credits-dialog" class="modal-dialog">
+    <form id="credits-form" class="stack">
+      <div class="dialog-head">
+        <h3>Adjust Member Credits</h3>
+        <button type="button" class="icon-close" data-close-dialog="credits-dialog" aria-label="Close">&times;</button>
+      </div>
+      <p id="credits-member-label" class="muted tiny"></p>
+      <input id="credits-member-id" type="hidden">
+      <div class="form-row">
+        <label class="field">
+          <span>Pilatex Delta (+/-)</span>
+          <input id="credits-pilatex" type="number" value="1" min="-10" max="50" required>
+        </label>
+        <label class="field">
+          <span>PT Session Delta (+/-)</span>
+          <input id="credits-pt" type="number" value="0" min="-10" max="50" required>
+        </label>
+      </div>
+      <label class="field">
+        <span>Catatan Audit</span>
+        <input id="credits-note" type="text" placeholder="mis. Bonus Referral / Kompensasi Studio">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="credits-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Kredit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 2: Create / Edit Studio Class -->
+  <dialog id="class-dialog" class="modal-dialog">
+    <form id="class-form" class="stack">
+      <div class="dialog-head">
+        <h3 id="class-dialog-title">Buat Jadwal Kelas Baru</h3>
+        <button type="button" class="icon-close" data-close-dialog="class-dialog" aria-label="Close">&times;</button>
+      </div>
+      <input id="cls-id" type="hidden">
+      <label class="field">
+        <span>Nama Kelas</span>
+        <input id="cls-title" type="text" placeholder="mis. Evening Pilates Reformer" required minlength="3">
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span>Kategori Studio</span>
+          <select id="cls-category">
+            <option value="pilatex">Pilatex Reformer</option>
+            <option value="lesmills">Les Mills</option>
+            <option value="combat">Muay Thai &amp; Boxing</option>
+            <option value="cycling">HYROX &amp; Cycling</option>
+            <option value="yoga">Yoga &amp; TRX</option>
+            <option value="cardio">Zumba &amp; Cardio</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Cabang FITX</span>
+          <select id="cls-club"></select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>Coach / Instruktur</span>
+          <select id="cls-instructor" required></select>
+        </label>
+        <label class="field">
+          <span>Jadwal</span>
+          <input id="cls-schedule" type="text" value="Tomorrow, 18:30 WIB" required>
+        </label>
+      </div>
+      <div class="form-row three">
+        <label class="field">
+          <span>Kapasitas</span>
+          <input id="cls-capacity" type="number" value="18" min="4" max="60" required>
+        </label>
+        <label class="field">
+          <span>Durasi (Min)</span>
+          <input id="cls-minutes" type="number" value="45" min="15" max="120" required>
+        </label>
+        <label class="field">
+          <span>Kredit Pilatex</span>
+          <input id="cls-credit" type="number" value="0" min="0" max="5" required>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="class-dialog">Batal</button>
+        <button type="submit" id="cls-submit-btn" class="btn btn-primary">Publikasikan ke iOS</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 3: Add / Edit Coach -->
+  <dialog id="coach-dialog" class="modal-dialog">
+    <form id="coach-form" class="stack">
+      <div class="dialog-head">
+        <h3 id="coach-dialog-title">Tambah Coach / PT Baru</h3>
+        <button type="button" class="icon-close" data-close-dialog="coach-dialog" aria-label="Close">&times;</button>
+      </div>
+      <input id="coach-id" type="hidden">
+      <div class="form-row">
+        <label class="field">
+          <span>Nama Coach</span>
+          <input id="coach-name" type="text" placeholder="mis. Coach Kevin" required minlength="2">
+        </label>
+        <label class="field">
+          <span>Cabang Penugasan</span>
+          <select id="coach-club" required></select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Spesialisasi &amp; Sertifikasi</span>
+        <input id="coach-specialty" type="text" placeholder="mis. Strength &amp; Hypertrophy • CSCS" required>
+      </label>
+      <div class="form-row" id="coach-auth-row">
+        <label class="field">
+          <span>Email Login iOS Coach Mode</span>
+          <input id="coach-email" type="email" placeholder="coach.kevin@fitxgym.id">
+        </label>
+        <label class="field">
+          <span>Password Awal</span>
+          <input id="coach-password" type="password" value="coach247" minlength="4">
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>No. WhatsApp</span>
+          <input id="coach-phone" type="tel" placeholder="+62812..." value="+6281200001122">
+        </label>
+        <label class="field">
+          <span>Artwork Studio</span>
+          <select id="coach-image">
+            <option value="workout_strength">Strength / Les Mills</option>
+            <option value="workout_pilates">Pilates Reformer</option>
+            <option value="workout_muaythai">Muay Thai &amp; Boxing</option>
+            <option value="workout_cardio">HYROX &amp; Cycling</option>
+            <option value="workout_yoga">Yoga &amp; TRX</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Jadwal Slot PT Tersedia (pisahkan dengan titik koma ;)</span>
+        <input id="coach-slots" type="text" value="Today, 18:00 WIB; Tomorrow, 09:00 WIB; Tomorrow, 17:30 WIB">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="coach-dialog">Batal</button>
+        <button type="submit" id="coach-submit-btn" class="btn btn-primary">Simpan Coach</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 4: Register / Edit Member (Front-Desk Onboarding) -->
+  <dialog id="member-dialog" class="modal-dialog">
+    <form id="member-form" class="stack">
+      <div class="dialog-head">
+        <h3 id="member-dialog-title">Register Member Baru (Front Desk)</h3>
+        <button type="button" class="icon-close" data-close-dialog="member-dialog" aria-label="Close">&times;</button>
+      </div>
+      <input id="mem-edit-id" type="hidden">
+      <div class="form-row">
+        <label class="field">
+          <span>Nama Lengkap</span>
+          <input id="mem-name" type="text" placeholder="mis. Bintang Mahesa" required minlength="2">
+        </label>
+        <label class="field">
+          <span>Email Member</span>
+          <input id="mem-email" type="email" placeholder="bintang@email.com" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>No. WhatsApp</span>
+          <input id="mem-phone" type="tel" value="+62812" required>
+        </label>
+        <label class="field">
+          <span>Home Club</span>
+          <select id="mem-club" required></select>
+        </label>
+      </div>
+      <div class="form-row three">
+        <label class="field">
+          <span>Tier Paket</span>
+          <select id="mem-tier">
+            <option value="ALL-CLUB 24/7">ALL-CLUB 24/7</option>
+            <option value="X-Squad Quarterly">X-Squad Quarterly</option>
+            <option value="FREE TRIAL PASS">FREE TRIAL PASS</option>
+          </select>
+        </label>
+        <label class="field" id="mem-pilatex-wrap">
+          <span>Kredit Pilatex</span>
+          <input id="mem-pilatex" type="number" value="3" min="0" max="50">
+        </label>
+        <label class="field" id="mem-pt-wrap">
+          <span>Sesi PT</span>
+          <input id="mem-pt" type="number" value="1" min="0" max="50">
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>Kontak Darurat 24/7</span>
+          <input id="mem-ec-name" type="text" placeholder="mis. Ibu / Pasangan">
+        </label>
+        <label class="field">
+          <span>HP Kontak Darurat</span>
+          <input id="mem-ec-phone" type="tel" placeholder="+62812...">
+        </label>
+      </div>
+      <label class="checkbox-field">
+        <input id="mem-waiver" type="checkbox" checked>
+        <span>Health Waiver (PAR-Q) sudah ditandatangani member</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="member-dialog">Batal</button>
+        <button type="submit" id="member-submit-btn" class="btn btn-primary">Aktifkan Member</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 5: Member 360° Inspector -->
+  <dialog id="member-detail-dialog" class="modal-dialog modal-wide">
+    <div class="stack">
+      <div class="dialog-head">
+        <h3 id="detail-member-name">Member 360° Profile</h3>
+        <button type="button" class="icon-close" data-close-dialog="member-detail-dialog" aria-label="Close">&times;</button>
+      </div>
+      <div id="detail-member-body" class="stack"></div>
+    </div>
+  </dialog>
+
+  <!-- Dialog 6: Manual Front-Desk Gate Check-In -->
+  <dialog id="checkin-dialog" class="modal-dialog">
+    <form id="checkin-form" class="stack">
+      <div class="dialog-head">
+        <h3>Manual 24/7 Gate Check-In</h3>
+        <button type="button" class="icon-close" data-close-dialog="checkin-dialog" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted tiny">Gunakan jika member lupa HP / butuh bantuan resepsionis membuka gate &amp; auto-check-in kelas.</p>
+      <label class="field">
+        <span>Pilih Member</span>
+        <select id="ci-member" required></select>
+      </label>
+      <label class="field">
+        <span>Cabang Gate</span>
+        <select id="ci-club" required></select>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="checkin-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Unlock Gate &amp; Check-In</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 7: Log Service Desk Ticket -->
+  <dialog id="ticket-dialog" class="modal-dialog">
+    <form id="ticket-form" class="stack">
+      <div class="dialog-head">
+        <h3>Log Tiket Layanan Member</h3>
+        <button type="button" class="icon-close" data-close-dialog="ticket-dialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>Member Terkait</span>
+          <select id="tkt-member"></select>
+        </label>
+        <label class="field">
+          <span>Cabang</span>
+          <select id="tkt-club" required></select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Nama Tamu / Free Trial Lead (opsional jika Walk-In)</span>
+        <input id="tkt-guest-name" type="text" placeholder="mis. Kevin Santoso (Walk-In Lead)">
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span>Kategori Layanan</span>
+          <select id="tkt-category">
+            <option value="FREE_TRIAL">Free Trial Lead</option>
+            <option value="FREEZE_REQUEST">Freeze / Medical</option>
+            <option value="FACILITY">Facility / 24/7 Gear</option>
+            <option value="BILLING">Billing &amp; Refund</option>
+            <option value="ACCOUNT">Account &amp; Safety</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Prioritas</span>
+          <select id="tkt-priority">
+            <option value="NORMAL">Normal</option>
+            <option value="HIGH">High Priority</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Judul Layanan / Keluhan</span>
+        <input id="tkt-subject" type="text" placeholder="mis. Permintaan ganti Home Club ke Senayan" required minlength="3">
+      </label>
+      <label class="field">
+        <span>Detail Catatan Front Desk</span>
+        <textarea id="tkt-desc" rows="3" placeholder="Jelaskan kronologi atau kebutuhan member..."></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="ticket-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Tiket</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 8: Edit Membership Plan Pricing (HQ Super Admin) -->
+  <dialog id="plan-dialog" class="modal-dialog">
+    <form id="plan-form" class="stack">
+      <div class="dialog-head">
+        <h3 id="plan-dialog-title">Edit Paket Membership</h3>
+        <button type="button" class="icon-close" data-close-dialog="plan-dialog" aria-label="Close">&times;</button>
+      </div>
+      <input id="plan-id" type="hidden">
+      <div class="form-row">
+        <label class="field">
+          <span>Harga (IDR)</span>
+          <input id="plan-price" type="number" min="50000" step="1000" required>
+        </label>
+        <label class="field">
+          <span>Durasi (Hari)</span>
+          <input id="plan-days" type="number" min="7" max="365" required>
+        </label>
+      </div>
+      <label class="field">
+        <span>Tagline Paket</span>
+        <input id="plan-tagline" type="text" required>
+      </label>
+      <label class="checkbox-field">
+        <input id="plan-popular" type="checkbox">
+        <span>Tampilkan badge POPULAR di aplikasi iOS</span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="plan-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Harga ke iOS</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 9: Front-Desk Enroll Member into Studio Class -->
+  <dialog id="enroll-dialog" class="modal-dialog">
+    <form id="enroll-form" class="stack">
+      <div class="dialog-head">
+        <h3>Enroll Member ke Kelas Studio</h3>
+        <button type="button" class="icon-close" data-close-dialog="enroll-dialog" aria-label="Close">&times;</button>
+      </div>
+      <label class="field">
+        <span>Pilih Kelas Studio</span>
+        <select id="enroll-class" required></select>
+      </label>
+      <label class="field">
+        <span>Pilih Member</span>
+        <select id="enroll-member" required></select>
+      </label>
+      <label class="field">
+        <span>Nomor Bed / Bike (opsional, khusus Pilatex/HYROX)</span>
+        <input id="enroll-spot" type="number" min="0" max="30" placeholder="Biarkan kosong untuk otomatis">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="enroll-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Daftarkan &amp; Terbitkan Tiket iOS</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 10: Front-Desk Book PT 1-on-1 Session -->
+  <dialog id="pt-book-dialog" class="modal-dialog">
+    <form id="pt-book-form" class="stack">
+      <div class="dialog-head">
+        <h3>Book Sesi PT 1-on-1 (Front Desk)</h3>
+        <button type="button" class="icon-close" data-close-dialog="pt-book-dialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>Member</span>
+          <select id="ptb-member" required></select>
+        </label>
+        <label class="field">
+          <span>Coach / PT</span>
+          <select id="ptb-trainer" required></select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Jadwal Slot</span>
+        <input id="ptb-slot" type="text" value="Tomorrow, 18:00 WIB" required>
+      </label>
+      <label class="field">
+        <span>Fokus Latihan</span>
+        <input id="ptb-goal" type="text" value="Hypertrophy &amp; Core Conditioning" required>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="pt-book-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Jadwalkan Sesi PT</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 11: Record Front-Desk POS Payment -->
+  <dialog id="manual-pay-dialog" class="modal-dialog">
+    <form id="manual-pay-form" class="stack">
+      <div class="dialog-head">
+        <h3>Catat Pembayaran Front-Desk / POS</h3>
+        <button type="button" class="icon-close" data-close-dialog="manual-pay-dialog" aria-label="Close">&times;</button>
+      </div>
+      <label class="field">
+        <span>Member</span>
+        <select id="mp-member" required></select>
+      </label>
+      <label class="field">
+        <span>Paket / Add-On</span>
+        <select id="mp-plan" required></select>
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span>Metode Pembayaran</span>
+          <select id="mp-method">
+            <option value="QRIS">QRIS</option>
+            <option value="EDC BCA">EDC BCA</option>
+            <option value="BCA Virtual Account">BCA Virtual Account</option>
+            <option value="GoPay">GoPay</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Status</span>
+          <select id="mp-status">
+            <option value="PAID">PAID (Langsung Aktif)</option>
+            <option value="PENDING">PENDING (Menunggu Transfer)</option>
+          </select>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="manual-pay-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog 12: Create Promo / Voucher Code -->
+  <dialog id="promo-dialog" class="modal-dialog">
+    <form id="promo-form" class="stack">
+      <div class="dialog-head">
+        <h3>Buat Kode Promo Baru</h3>
+        <button type="button" class="icon-close" data-close-dialog="promo-dialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-row">
+        <label class="field">
+          <span>Kode Voucher</span>
+          <input id="prm-code" type="text" placeholder="mis. FITX2027" required minlength="3">
+        </label>
+        <label class="field">
+          <span>Kuota Maksimal</span>
+          <input id="prm-max" type="number" value="50" min="1" max="5000" required>
+        </label>
+      </div>
+      <label class="field">
+        <span>Label Diskon / Benefit</span>
+        <input id="prm-discount" type="text" placeholder="mis. Diskon 15% + Free Grip Socks" required>
+      </label>
+      <label class="field">
+        <span>Berlaku Untuk Paket</span>
+        <select id="prm-plan">
+          <option value="All Plans">Semua Paket FITX</option>
+          <option value="X-Squad All-Club 24/7">X-Squad All-Club 24/7</option>
+          <option value="X-Squad Quarterly">X-Squad Quarterly</option>
+          <option value="Pilatex 10-Pack">Pilatex 10-Pack</option>
+          <option value="PT 5-Pack">PT 5-Pack</option>
+        </select>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="promo-dialog">Batal</button>
+        <button type="submit" class="btn btn-primary">Aktifkan Promo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="app.js?v=7"></script>
+</body>
+</html>
