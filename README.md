@@ -10,6 +10,92 @@ End-to-end digital fitness platform built for **FITX GYM (PT FitX Sehat Bersama)
 
 ---
 
+## UI Showcase
+
+### iOS App — Native SwiftUI (iPhone 17 Pro Max • Liquid Glass)
+
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/ios_00_login.jpg" alt="FITX iOS Login & OTP" width="190" /><br/>
+      <sub><b>Login, OTP &amp; Free Trial</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/ios_01_summary.jpg" alt="FITX iOS Summary Rings & InBody" width="190" /><br/>
+      <sub><b>#SUMMARY Rings &amp; InBody</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/ios_03_profile.jpg" alt="FITX iOS Profile & 24/7 Safety" width="190" /><br/>
+      <sub><b>Profile, Safety &amp; Referral</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/ios_02_wearables.jpg" alt="FITX iOS Apple Watch & Garmin Sync" width="190" /><br/>
+      <sub><b>Apple Watch &amp; Garmin Sync</b></sub>
+    </td>
+    <td align="center" width="20%">
+      <img src="docs/screenshots/ios_04_edit_profile.png" alt="FITX iOS Edit Profile & PAR-Q" width="190" /><br/>
+      <sub><b>Edit Identity &amp; PAR-Q</b></sub>
+    </td>
+  </tr>
+</table>
+
+### Web Admin Portal — 24/7 Operations &amp; BI Command Center (`/admin/`)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_01_login.png" alt="FITX Web Operations Portal Login" /><br/>
+      <sub><b>Operations Portal Auth Gate (HQ Super Admin &amp; Club Staff)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_02_overview.png" alt="FITX Web Overview & Live 24/7 Gate" /><br/>
+      <sub><b>Overview, Live 24/7 Turnstile Telemetry &amp; Revenue Mix</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_03_analytics_bi.png" alt="FITX Web Analytics & Business Intelligence" /><br/>
+      <sub><b>Analytics &amp; BI (Footfall, 7x24 Heatmap, Stacked Revenue &amp; Funnel)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_05_service_desk.png" alt="FITX Web Service Desk & 24/7 Member Care" /><br/>
+      <sub><b>Service Desk Concierge (Split-Pane Inbox, Kanban &amp; Safety Desk)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_04_members_crm.png" alt="FITX Web Members CRM" /><br/>
+      <sub><b>Members CRM (Cohorts, Member 360°, PAR-Q &amp; Freeze Control)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_06_classes_ops.png" alt="FITX Web Classes & Studio Ops" /><br/>
+      <sub><b>Classes &amp; Studio Ops (Pilatex Spot Map, Enroll &amp; Roster Check-In)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_07_coaches_pt.png" alt="FITX Web Coaches & Personal Trainers" /><br/>
+      <sub><b>Coaches &amp; PT Management (Weekly Load, Slots &amp; iOS Coach Mode)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_08_clubs_crowd.png" alt="FITX Web 10-Club Crowd Control" /><br/>
+      <sub><b>10-Club 24/7 Network &amp; Live Crowd Presets</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_09_finance_plans.png" alt="FITX Web Finance, Midtrans, Plans & Promos" /><br/>
+      <sub><b>Finance, Midtrans &amp; POS Ledger, Plans Catalog &amp; Promo Engine</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/web_10_broadcast_push.png" alt="FITX Web Broadcast Push & Lifecycle Automations" /><br/>
+      <sub><b>Broadcast Campaign Studio, iOS Preview &amp; Lifecycle Automations</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## System Architecture
 
 ```mermaid
@@ -79,6 +165,8 @@ FitXGymIOS/
     ├── styles.css                  # Obsidian + Electric Lime (#ABF900) responsive enterprise design system
     ├── app.js                      # Live API sync, SVG BI charts, Split-Pane/Kanban Service Desk, & CSV exports
     └── assets/                     # Synced FITX brand & studio imagery
+└── docs/
+    └── screenshots/                # iOS mobile & Web Admin UI showcase captures
 ```
 
 ---

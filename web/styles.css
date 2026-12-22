@@ -1533,8 +1533,14 @@ tbody tr:hover {
 
 .fin-split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
   gap: 16px;
+}
+
+#view-payments th,
+#view-payments td {
+  padding: 10px 7px;
+  font-size: 0.81rem;
 }
 
 .mix-wrap {
