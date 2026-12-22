@@ -1,4 +1,4 @@
-package main
+package fitxapi
 
 import (
 	"bytes"
@@ -497,5 +497,17 @@ func TestRBACCoachAndAdminFlows(t *testing.T) {
 	webRec := doJSON(h, http.MethodGet, "/admin/", "", "")
 	if webRec.Code != http.StatusOK || !bytes.Contains(webRec.Body.Bytes(), []byte("FITX GYM")) {
 		t.Fatalf("expected 200 Web Admin Portal HTML at /admin/, got %d", webRec.Code)
+	}
+}
+
+func TestHandlerFromEnvHealthAndLogin(t *testing.T) {
+	h, _ := NewHandlerFromEnv()
+	healthRec := doJSON(h, http.MethodGet, "/health", "", "")
+	if healthRec.Code != http.StatusOK || !bytes.Contains(healthRec.Body.Bytes(), []byte(`"status":"ok"`)) {
+		t.Fatalf("expected 200 /health, got %d: %s", healthRec.Code, healthRec.Body.String())
+	}
+	loginRec := doJSON(h, http.MethodPost, "/api/v1/auth/login", "", `{"email":"admin@fitxgym.id","password":"admin247"}`)
+	if loginRec.Code != http.StatusOK || !bytes.Contains(loginRec.Body.Bytes(), []byte(`"access_token"`)) {
+		t.Fatalf("expected 200 admin login, got %d: %s", loginRec.Code, loginRec.Body.String())
 	}
 }

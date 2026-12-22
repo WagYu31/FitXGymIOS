@@ -151,12 +151,18 @@ FitXGymIOS/
 │   ├── Models.swift                # Shared Codable domain models
 │   ├── Theme.swift                 # FITX design system (#0B0D10 obsidian & #ABF900 electric lime)
 │   └── Assets.xcassets/            # Official FITX logos, app icon, & studio photography
-├── backend/                        # Go 1.22 REST API (zero third-party runtime dependencies)
-│   ├── main.go                     # HTTP router, JWT/RBAC middleware, & static /admin/ portal server
+├── go.mod                          # Root Go 1.22 module shared by local CLI, Docker, & Vercel Serverless
+├── vercel.json                     # Vercel config: static Web Admin (web/) + Go Serverless (/api/* & /health)
+├── api/
+│   └── index.go                    # Vercel Go Serverless Function entrypoint (package handler)
+├── pkg/fitxapi/                    # Core Go 1.22 REST API library (zero third-party runtime dependencies)
+│   ├── server.go                   # HTTP router, JWT/RBAC middleware, & local /admin/ portal server
 │   ├── auth.go                     # Salted HMAC password hashing, HS256 JWT, Signed QR, Midtrans SHA-512 webhook
 │   ├── store.go                    # Thread-safe domain state, seeded 10 clubs/coaches/members/tickets/promos
 │   ├── redis.go                    # Pure-Go Redis RESP2 TTL client (OTP & anti-replay QR) + in-memory fallback
-│   ├── api_test.go                 # 8 automated integration test suites covering auth, booking, QR, payments & RBAC
+│   └── api_test.go                 # 8 automated integration test suites covering auth, booking, QR, payments & RBAC
+├── backend/                        # Local & Docker server runner + SQL migrations
+│   ├── main.go                     # Local HTTP server binary entrypoint (:8080)
 │   ├── migrations/001_init.sql     # Normalized PostgreSQL 16 schema with constraints, indexes & seed data
 │   ├── Dockerfile                  # Multi-stage Alpine container build
 │   └── docker-compose.yml          # PostgreSQL 16 + Redis 7 + Go API stack
@@ -272,24 +278,31 @@ Additional seeded accounts:
 ### 1. Run Go API + Web Admin Portal Locally (Go 1.22+)
 
 ```bash
-cd backend
 go test -v ./...
-go run .
+go run ./backend
 ```
 
 > **macOS 26 (arm64) + Go 1.22 note:** Pass `-ldflags="-linkmode=external"` when building/testing, and ad-hoc sign compiled binaries (`codesign --force --sign - <binary>`):
 > ```bash
-> cd backend
 > go test -v -ldflags="-linkmode=external" ./...
-> go build -ldflags="-linkmode=external" -o /tmp/fitxgym-api . && codesign --force --sign - /tmp/fitxgym-api
-> cd .. && /tmp/fitxgym-api
+> go build -ldflags="-linkmode=external" -o /tmp/fitxgym-api ./backend && codesign --force --sign - /tmp/fitxgym-api
+> /tmp/fitxgym-api
 > ```
 
 Once running:
 - **Web Admin Portal:** `http://127.0.0.1:8080/admin/`
 - **API Health Check:** `http://127.0.0.1:8080/health`
 
-### 2. Run Full Stack with Docker (PostgreSQL 16 + Redis 7 + Go API)
+### 2. Deploy Web Admin + Go API to Vercel (1-Click)
+
+1. Open **[vercel.com/new](https://vercel.com/new)** and import **`WagYu31/FitXGymIOS`**.
+2. Keep Framework Preset as **Other** (configured automatically by `vercel.json`).
+3. *(Optional)* Set `JWT_SECRET` and `PAYMENT_WEBHOOK_SECRET` in Vercel Environment Variables.
+4. Click **Deploy** — Vercel serves the Web Admin Command Center from `web/` at `/` & `/admin/` and runs the Go 1.22 API at `/api/v1/*` and `/health` via `api/index.go`.
+
+> *Note:* Without an external PostgreSQL/Redis connection, the serverless in-memory store resets on cold starts (ideal for live preview/demo; wire `backend/migrations/001_init.sql` for persistent production storage).
+
+### 3. Run Full Stack with Docker (PostgreSQL 16 + Redis 7 + Go API)
 
 ```bash
 cd backend
@@ -303,7 +316,7 @@ Environment variables supported by the Go server:
 - `REDIS_ADDR` (default `127.0.0.1:6379`; falls back gracefully to in-memory TTL cache if Redis is unavailable)
 - `WEB_DIR` (optional path override for `web/` static files)
 
-### 3. Run the iOS App
+### 4. Run the iOS App
 
 1. Open `FitXGym.xcodeproj` in **Xcode 16+ / 26+**.
 2. Select **iPhone 17 Pro Max Simulator** (or physical device) and press `⌘R`.
